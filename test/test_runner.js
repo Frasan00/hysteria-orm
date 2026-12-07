@@ -129,6 +129,7 @@ const SQL_TESTS = [
   "./test/sql/query_builder/sql_func.test.ts",
   "./test/sql/query_builder/sql_func_where.test.ts",
   "./test/sql/query_builder/query_builder.test.ts",
+  "./test/sql/query_builder/cursor_precision.test.ts",
   "./test/sql/query_builder/select_expressiveness.test.ts",
   "./test/sql/query_builder/embedded_models.test.ts",
   "./test/sql/query_builder/json_select.test.ts",

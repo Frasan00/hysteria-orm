@@ -636,6 +636,12 @@ export class QueryBuilder<
     const keys = orderByNodes.map((node) => node.column);
     const operator = orderByNodes[0].direction === "desc" ? "<" : ">";
 
+    // orderBy columns may be qualified typed refs ("users.age"); returned rows
+    // are keyed by the bare model key ("age"), so resolve before reading.
+    const rowKeys = keys.map((key) =>
+      key.includes(".") ? key.slice(key.lastIndexOf(".") + 1) : key,
+    );
+
     if (cursor) {
       const values = Array.isArray(cursor.value)
         ? cursor.value
@@ -666,6 +672,33 @@ export class QueryBuilder<
       });
     }
 
+    // Timestamps reach the caller as JS Date (millisecond precision) while the
+    // column can hold microseconds, so a cursor taken from the row round-trips
+    // truncated and the next page duplicates or skips rows inside that
+    // millisecond. Select the ordering columns as text as well, keeping the
+    // driver's precision. Skipped where an extra select expression would not be
+    // valid: grouped and union queries, and order keys that are select aliases.
+    const cursorAliases: (string | null)[] = rowKeys.map(() => null);
+    if (!this.groupByNodes.length && !this.unionNodes.length) {
+      if (!this.selectNodes.length) {
+        this.selectNodes.push(new SelectNode("*"));
+      }
+      for (let i = 0; i < keys.length; i++) {
+        const rowKey = rowKeys[i] as string;
+        if (
+          this.isOutputAlias(rowKey) ||
+          this.interpreterUtils.resolveComputedExpression(rowKey) !== undefined
+        ) {
+          continue;
+        }
+        const expression = this.cursorValueExpression(keys[i] as string);
+        if (!expression) continue;
+        const alias = `__hysteria_cursor_${i}`;
+        this.selectNodes.push(new SelectNode(new RawNode(expression), alias));
+        cursorAliases[i] = alias;
+      }
+    }
+
     this.limit(limit + 1);
 
     const data = await this.many();
@@ -673,12 +706,22 @@ export class QueryBuilder<
     const pageData = hasMore ? data.slice(0, limit) : data;
 
     const lastItem = pageData[pageData.length - 1];
+    const cursorValues = lastItem
+      ? rowKeys.map((rowKey, i) =>
+          this.toCursorValue(
+            lastItem as Record<string, unknown>,
+            rowKey,
+            cursorAliases[i] ?? null,
+          ),
+        )
+      : [];
 
-    // orderBy columns may be qualified typed refs ("users.age"); returned rows
-    // are keyed by the bare model key ("age"), so resolve before reading.
-    const rowKeys = keys.map((key) =>
-      key.includes(".") ? key.slice(key.lastIndexOf(".") + 1) : key,
-    );
+    for (const alias of cursorAliases) {
+      if (!alias) continue;
+      for (const row of pageData) {
+        delete (row as Record<string, unknown>)[alias];
+      }
+    }
 
     return {
       data: pageData,
@@ -686,17 +729,103 @@ export class QueryBuilder<
       nextCursor: lastItem
         ? {
             key: rowKeys.length === 1 ? rowKeys[0] : rowKeys,
-            value:
-              rowKeys.length === 1
-                ? (lastItem[rowKeys[0] as keyof typeof lastItem] as
-                    string | number)
-                : rowKeys.map(
-                    (d) =>
-                      lastItem[d as keyof typeof lastItem] as string | number,
-                  ),
+            value: cursorValues.length === 1 ? cursorValues[0] : cursorValues,
           }
         : null,
     };
+  }
+
+  /**
+   * @description Renders an order key as text so the cursor keeps the column's
+   * full precision instead of the millisecond precision of a JS Date.
+   */
+  private cursorValueExpression(column: string): string | null {
+    const formatted = this.interpreterUtils.formatStringColumn(
+      this.dbType,
+      column,
+    );
+
+    switch (this.dbType) {
+      case "postgres":
+      case "cockroachdb":
+        return `(${formatted})::text`;
+      case "mysql":
+      case "mariadb":
+        return `cast(${formatted} as char)`;
+      case "sqlite":
+        return `cast(${formatted} as text)`;
+      case "mssql":
+        // Style 126 keeps datetime2's seven fractional digits.
+        return `convert(nvarchar(50), ${formatted}, 126)`;
+      default:
+        return null;
+    }
+  }
+
+  /**
+   * @description True when the order key names a select-list alias, which a
+   * PostgreSQL SELECT expression cannot reference.
+   */
+  private isOutputAlias(name: string): boolean {
+    if (this.userOutputColumns.includes(name)) return true;
+    const getColumns = (
+      this.model as unknown as {
+        getColumnsByName?: () => Map<string, unknown>;
+      }
+    ).getColumnsByName;
+    const modelColumns =
+      typeof getColumns === "function"
+        ? getColumns.call(this.model)
+        : undefined;
+    return this.selectNodes.some(
+      (node) => node.alias === name && !modelColumns?.has(name),
+    );
+  }
+
+  private toCursorValue(
+    row: Record<string, unknown>,
+    rowKey: string,
+    alias: string | null,
+  ): string | number {
+    const value = row[rowKey];
+    const precise = alias ? row[alias] : undefined;
+    return typeof precise === "string" &&
+      this.textCursorKeepsPrecision(rowKey, value)
+      ? precise
+      : (value as string | number);
+  }
+
+  /**
+   * @description True when the row value lost digits that the text form still
+   * has: a Date keeps milliseconds, a string-column datetime was serialized
+   * from a Date, and increment serializers turn a 64-bit id into an unsafe number.
+   */
+  private textCursorKeepsPrecision(rowKey: string, value: unknown): boolean {
+    if (value instanceof Date) return true;
+    const type = this.modelColumnType(rowKey);
+    if (
+      type === "datetime" ||
+      type === "timestamp" ||
+      type === "date" ||
+      type === "time"
+    ) {
+      return true;
+    }
+    return (
+      (type === "increment" || type === "bigIncrement" || type === "bigint") &&
+      typeof value === "number" &&
+      !Number.isSafeInteger(value)
+    );
+  }
+
+  private modelColumnType(rowKey: string): string | undefined {
+    const getColumns = (
+      this.model as unknown as {
+        getColumnsByName?: () => Map<string, { type?: string }>;
+      }
+    ).getColumnsByName;
+    if (typeof getColumns !== "function") return undefined;
+    return getColumns.call(this.model).get(rowKey)?.type;
   }
 
   /**

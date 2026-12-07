@@ -769,7 +769,7 @@ console.log(page.paginationMetadata);
 
 ### Cursor-based
 
-`paginateWithCursor(limit, cursor?)` uses the `orderBy` clause as the source of truth: the cursor is the last row's sort value, and the next page starts after it. An `orderBy` clause is required, and `orderByRaw` is not supported for cursors. It fetches `limit + 1` rows to detect more results, so it never runs a `COUNT(*)`.
+`paginateWithCursor(limit, cursor?)` uses the `orderBy` clause as the source of truth: the cursor is the last row's sort value, and the next page starts after it. An `orderBy` clause is required, and `orderByRaw` is not supported for cursors. It fetches `limit + 1` rows to detect more results, so it never runs a `COUNT(*)`. A cursor taken from a timestamp keeps the column's full precision, so a page that ends inside a millisecond does not repeat or skip the rows sharing it.
 
 ```typescript
 const { data, nextCursor, hasMore } = await sql

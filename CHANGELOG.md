@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file starting from 12.0.0. Version 11.x and earlier history is not tracked here.
 
+## [12.5.2] - 2026-12-07
+
+### Bug fixes
+
+- **Cursor pagination on timestamps.** `paginateWithCursor` now keeps a timestamp column's full precision in the cursor. It used to read the value from the JS row, where a timestamp is a `Date` with millisecond precision, so a page ending inside a millisecond repeated or skipped the rows stored in the remaining microseconds. The ordering columns are selected as text for the cursor and stripped from the returned rows; the same text form keeps a 64-bit auto-increment id exact where the model serializer rounds it.
+
 ## [12.5.1] - 2026-12-07
 
 ### Security

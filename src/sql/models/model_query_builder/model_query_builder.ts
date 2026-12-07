@@ -400,6 +400,7 @@ export class ModelQueryBuilder<
     limit: number,
     cursor?: Cursor<T, ModelKey<T>>,
   ): Promise<CursorPaginatedData<T, S, R>> {
+    this.expandModelSelectColumns();
     return super.paginateWithCursor(limit, cursor) as Promise<
       CursorPaginatedData<T, S, R>
     >;
