@@ -115,12 +115,14 @@ beforeAll(async () => {
     t.varchar("organizationId", 36).notNullable();
     t.datetime("createdAt").notNullable();
     t.datetime("updatedAt");
+    t.integer("memberCount").notNullable().default(0);
   });
 
   await sql.schema().createTable("teamMember", (t) => {
     t.varchar("id", 36).primaryKey();
     t.varchar("teamId", 36).notNullable();
     t.varchar("userId", 36).notNullable();
+    t.varchar("membershipKey", 255).unique();
     t.datetime("createdAt").notNullable();
   });
 

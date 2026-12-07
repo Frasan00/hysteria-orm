@@ -1,4 +1,4 @@
-import { faker } from "@faker-js/faker";
+import { faker } from "./fake";
 import { SqlDataSource } from "../../../../src/sql/sql_data_source";
 import { PostWithBigint } from "../bigint/post_bigint";
 import { PostWithUuid } from "../uuid/post_uuid";

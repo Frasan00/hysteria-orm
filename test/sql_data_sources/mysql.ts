@@ -8,6 +8,7 @@ const sql = new SqlDataSource({
   password: process.env.DB_PASSWORD || "root",
   database: process.env.DB_DATABASE || "test",
   logs: true,
+  driverOptions: { allowPublicKeyRetrieval: true },
 });
 
 await sql.connect();

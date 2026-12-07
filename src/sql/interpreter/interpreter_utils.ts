@@ -40,6 +40,28 @@ const isDateColumnType = (modelColumn: ColumnType): boolean =>
     modelColumn.type === "datetime" ||
     modelColumn.type === "timestamp");
 
+/**
+ * @description Quotes a single identifier for the given dialect.
+ */
+export const quoteIdentifier = (
+  dbType: SqlDataSourceType,
+  name: string,
+): string => {
+  switch (dbType) {
+    case "mysql":
+    case "mariadb":
+      return `\`${name}\``;
+    case "postgres":
+    case "cockroachdb":
+    case "sqlite":
+      return `"${name}"`;
+    case "mssql":
+      return `[${name}]`;
+    default:
+      return name;
+  }
+};
+
 export class InterpreterUtils {
   private readonly modelColumnsMap: Map<string, ColumnType>;
   // Pre-computed at construction: columns that MUST be generated in JS when absent
@@ -312,19 +334,7 @@ export class InterpreterUtils {
    * @description Quotes a single identifier for the given dialect.
    */
   quoteIdentifier(dbType: SqlDataSourceType, name: string): string {
-    switch (dbType) {
-      case "mysql":
-      case "mariadb":
-        return `\`${name}\``;
-      case "postgres":
-      case "cockroachdb":
-      case "sqlite":
-        return `"${name}"`;
-      case "mssql":
-        return `[${name}]`;
-      default:
-        return name;
-    }
+    return quoteIdentifier(dbType, name);
   }
 
   /**

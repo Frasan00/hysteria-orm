@@ -142,9 +142,7 @@ type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
  * );
  */
 export type SelectableColumn<T extends Model> =
-  | ModelKey<T>
-  | `${string}.${string | "*"}`
-  | "*";
+  ModelKey<T> | `${string}.${string | "*"}` | "*";
 
 /**
  * A tuple type for selecting a column with an alias in ModelQueryBuilder.
@@ -153,8 +151,7 @@ export type SelectableColumn<T extends Model> =
 export type ModelSelectTuple<
   T extends Model,
   C extends ModelKey<T> | `${string}.${string}` =
-    | ModelKey<T>
-    | `${string}.${string}`,
+    ModelKey<T> | `${string}.${string}`,
   A extends string = string,
 > = readonly [column: C, alias: A];
 
@@ -168,8 +165,7 @@ export type ModelSelectTuple<
  * .select("id", ["name", "userName"])             // Mixed
  */
 export type ModelSelectableInput<T extends Model> =
-  | SelectableColumn<T>
-  | ModelSelectTuple<T>;
+  SelectableColumn<T> | ModelSelectTuple<T>;
 
 /**
  * Extracts the final property name from a column selection.

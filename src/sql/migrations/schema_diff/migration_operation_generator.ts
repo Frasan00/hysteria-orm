@@ -923,11 +923,9 @@ export class MigrationOperationGenerator {
     }
 
     const onDelete = relationData.relation.onDelete?.toLowerCase() as
-      | OnUpdateOrDelete
-      | undefined;
+      OnUpdateOrDelete | undefined;
     const onUpdate = relationData.relation.onUpdate?.toLowerCase() as
-      | OnUpdateOrDelete
-      | undefined;
+      OnUpdateOrDelete | undefined;
 
     return this.sql
       .schema()

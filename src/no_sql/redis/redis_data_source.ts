@@ -8,23 +8,13 @@ import logger from "../../utils/logger";
  * @description The RedisStorable type is a type that can be stored in redis
  */
 export type RedisStorable =
-  | string
-  | number
-  | boolean
-  | Buffer
-  | Array<any>
-  | Record<string, any>;
+  string | number | boolean | Buffer | Array<any> | Record<string, any>;
 
 /**
  * @description The RedisFetchable type is a type that can be fetched from redis
  */
 export type RedisFetchable =
-  | string
-  | number
-  | boolean
-  | Record<string, any>
-  | Array<any>
-  | null;
+  string | number | boolean | Record<string, any> | Array<any> | null;
 
 /**
  * @description Type for Redis message handler callback

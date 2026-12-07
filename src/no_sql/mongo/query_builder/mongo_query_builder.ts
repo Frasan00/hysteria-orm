@@ -17,20 +17,9 @@ import { serializeCollection, serializeCollections } from "../mongo_serializer";
 
 export type FetchHooks = "beforeFetch" | "afterFetch";
 type BinaryOperatorType =
-  | "$eq"
-  | "$ne"
-  | "$gt"
-  | "$gte"
-  | "$lt"
-  | "$lte"
-  | "$in"
-  | "$nin";
+  "$eq" | "$ne" | "$gt" | "$gte" | "$lt" | "$lte" | "$in" | "$nin";
 type BaseValues =
-  | string
-  | number
-  | boolean
-  | Date
-  | Array<string | number | boolean | Date>;
+  string | number | boolean | Date | Array<string | number | boolean | Date>;
 
 export type OneOptions = {
   throwErrorOnNull?: boolean;

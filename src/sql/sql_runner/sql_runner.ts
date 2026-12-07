@@ -120,8 +120,7 @@ export const execSql = async <
           sqlLiteOptions: options?.sqlLiteOptions,
           signal: controller?.signal,
           connection: sqlDataSource.sqlConnection as
-            | GetConnectionReturnType<D>
-            | undefined,
+            GetConnectionReturnType<D> | undefined,
         }),
       sqlDataSource.inputDetails.connectionPolicies?.retry,
       sqlDataSource.logs,

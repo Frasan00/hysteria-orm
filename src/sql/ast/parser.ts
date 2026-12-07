@@ -76,11 +76,9 @@ export class AstParser {
     const hasOffset = filteredNodes.some((n) => n.folder === "offset");
     const hasOrderBy = filteredNodes.some((n) => n.folder === "order_by");
     const limitNode = filteredNodes.find((n) => n.folder === "limit") as
-      | (QueryNode & { limit: number; skipBinding?: boolean })
-      | undefined;
+      (QueryNode & { limit: number; skipBinding?: boolean }) | undefined;
     const offsetNode = filteredNodes.find((n) => n.folder === "offset") as
-      | (QueryNode & { offset: number; skipBinding?: boolean })
-      | undefined;
+      (QueryNode & { offset: number; skipBinding?: boolean }) | undefined;
     const useMssqlTop =
       this.dbType === "mssql" && limitNode && !hasOffset && !hasOrderBy;
     const useMssqlOffsetFetch =

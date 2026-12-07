@@ -64,8 +64,7 @@ export interface DriverAdapter<
   closePool(): Promise<void>;
 
   reserveConnection():
-    | Promise<GetConnectionReturnType<D>>
-    | GetConnectionReturnType<D>;
+    Promise<GetConnectionReturnType<D>> | GetConnectionReturnType<D>;
   /**
    * @description Returns a reserved connection to the pool. When `error` is
    * given the caller is reporting why the connection is being given up (a failed

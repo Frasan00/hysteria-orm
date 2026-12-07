@@ -1,6 +1,6 @@
 {
   "name": "hysteria-orm",
-  "version": "12.5.0",
+  "version": "12.5.1",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -58,7 +58,6 @@
   "devDependencies": {
     "@adminjs/express": "^6.1.1",
     "@adonisjs/eslint-config": "^3.0.0",
-    "@faker-js/faker": "^9.9.0",
     "@prisma/adapter-pg": "^7.6.0",
     "@prisma/client": "^7.6.0",
     "@sqlite.org/sqlite-wasm": "^3.53.4-build1",
@@ -75,9 +74,9 @@
     "@types/pino": "^7.0.5",
     "@types/sqlite3": "^5.1.0",
     "adminjs": "^7.8.17",
-    "better-auth": "^1.6.26",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.2",
-    "esbuild": "^0.28.0",
+    "esbuild": "^0.28.2",
     "express": "^5.2.1",
     "express-formidable": "^1.2.0",
     "express-session": "^1.19.0",
@@ -88,7 +87,7 @@
     "luxon": "^3.7.2",
     "mongodb": "^7.1.1",
     "mssql": "^12.2.1",
-    "mysql2": "^3.20.0",
+    "mysql2": "^3.26.1",
     "pg": "^8.20.0",
     "pg-query-stream": "^4.14.0",
     "prettier": "^3.8.1",
@@ -101,9 +100,9 @@
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
-    "typeorm": "^0.3.28",
+    "typeorm": "^0.3.31",
     "typescript": "^6.0.2",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "dependencies": {
     "commander": "^14.0.3",
@@ -111,16 +110,16 @@
     "sql-highlight": "^6.1.0"
   },
   "peerDependencies": {
-    "better-auth": "^1.6.0",
-    "esbuild": "^0.28.0",
+    "better-auth": "^1.7.7",
+    "esbuild": "^0.28.1",
     "ioredis": "^5.10.1",
     "mongodb": "^7.1.1",
     "mssql": "^12.2.1",
-    "mysql2": "^3.20.0",
+    "mysql2": "^3.23.1",
     "pg": "^8.20.0",
     "sqlite3": "^6.0.1",
     "typescript": "^6.0.2",
-    "zod": "^4.4.3",
+    "zod": "^4.6.6",
     "@op-engineering/op-sqlite": "^18.0.0",
     "@sqlite.org/sqlite-wasm": "^3.0.0"
   },
@@ -161,6 +160,11 @@
     "@sqlite.org/sqlite-wasm": {
       "optional": true
     }
+  },
+  "resolutions": {
+    "effect": "3.22.1",
+    "@tiptap/core": "2.27.3",
+    "@tiptap/extension-link": "2.10.4"
   },
   "keywords": [
     "orm",

@@ -99,15 +99,13 @@ export abstract class WhereQueryBuilder<
   where(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   where(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   where<K extends ModelKey<T>>(
     column: K,
@@ -202,15 +200,13 @@ export abstract class WhereQueryBuilder<
   andWhere(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhere(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhere<K extends ModelKey<T>>(
     column: K,
@@ -323,15 +319,13 @@ export abstract class WhereQueryBuilder<
   orWhere(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhere(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhere<K extends ModelKey<T>>(
     column: K,
@@ -706,15 +700,13 @@ export abstract class WhereQueryBuilder<
   whereNot(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   whereNot(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   whereNot<K extends ModelKey<T>>(
     column: K,
@@ -815,15 +807,13 @@ export abstract class WhereQueryBuilder<
   andWhereNot(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhereNot(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhereNot<K extends ModelKey<T>>(
     column: K,
@@ -914,15 +904,13 @@ export abstract class WhereQueryBuilder<
   orWhereNot(
     column: string,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhereNot(
     column: string,
     operator: SubqueryOperatorType,
     subQuery:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhereNot<K extends ModelKey<T>>(
     column: K,
@@ -1342,8 +1330,7 @@ export abstract class WhereQueryBuilder<
   whereIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   whereIn<K extends ModelKey<T>>(
     column: K,
@@ -1368,8 +1355,7 @@ export abstract class WhereQueryBuilder<
   andWhereIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhereIn<K extends ModelKey<T>>(
     column: K,
@@ -1405,8 +1391,7 @@ export abstract class WhereQueryBuilder<
       column as string,
       "in",
       values as
-        | QueryBuilder<T>
-        | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+        QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
     );
   }
 
@@ -1418,8 +1403,7 @@ export abstract class WhereQueryBuilder<
   orWhereIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhereIn<K extends ModelKey<T>>(
     column: K,
@@ -1453,8 +1437,7 @@ export abstract class WhereQueryBuilder<
       column as string,
       "in",
       values as
-        | QueryBuilder<T>
-        | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+        QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
     );
   }
 
@@ -1466,8 +1449,7 @@ export abstract class WhereQueryBuilder<
   whereNotIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   whereNotIn<K extends ModelKey<T>>(
     column: K,
@@ -1492,8 +1474,7 @@ export abstract class WhereQueryBuilder<
   andWhereNotIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   andWhereNotIn<K extends ModelKey<T>>(
     column: K,
@@ -1527,8 +1508,7 @@ export abstract class WhereQueryBuilder<
       column as string,
       "not in",
       values as
-        | QueryBuilder<T>
-        | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+        QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
     );
   }
 
@@ -1540,8 +1520,7 @@ export abstract class WhereQueryBuilder<
   orWhereNotIn(
     column: string,
     values:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this;
   orWhereNotIn<K extends ModelKey<T>>(
     column: K,
@@ -1575,8 +1554,7 @@ export abstract class WhereQueryBuilder<
       column as string,
       "not in",
       values as
-        | QueryBuilder<T>
-        | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+        QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
     );
   }
 
@@ -2440,8 +2418,7 @@ export abstract class WhereQueryBuilder<
 
   private buildSubQuery(
     subQueryOrCb:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): SubQueryable {
     if (subQueryOrCb instanceof QueryBuilder) {
       return subQueryOrCb;
@@ -2457,8 +2434,7 @@ export abstract class WhereQueryBuilder<
     column: string,
     operator: SubqueryOperatorType,
     subQueryOrCb:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this {
     const subQuery = this.buildSubQuery(subQueryOrCb);
     this.whereNodes.push(
@@ -2476,8 +2452,7 @@ export abstract class WhereQueryBuilder<
     column: string,
     operator: SubqueryOperatorType,
     subQueryOrCb:
-      | QueryBuilder<T>
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
+      QueryBuilder<T> | ((subQuery: QueryBuilder<T>) => void | SubQueryable),
   ): this {
     const subQuery = this.buildSubQuery(subQueryOrCb);
     this.whereNodes.push(

@@ -20,17 +20,13 @@ export type MssqlComment = `--${string}` | `/*${string}*/`;
  * `/* block *\/` or `/*! executable *\/`.
  */
 export type MySqlComment =
-  | `-- ${string}`
-  | `#${string}`
-  | `/*${string}*/`
-  | `/*!${string}*/`;
+  `-- ${string}` | `#${string}` | `/*${string}*/` | `/*!${string}*/`;
 
 /**
  * A native SQL comment literal valid for the given dialect.
  */
 export type SqlComment<D extends SqlDataSourceType> = D extends
-  | "mysql"
-  | "mariadb"
+  "mysql" | "mariadb"
   ? MySqlComment
   : D extends "postgres" | "cockroachdb"
     ? PgComment

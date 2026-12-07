@@ -13,6 +13,7 @@ import type {
 import { DriverNotFoundError } from "../drivers/driver_constants";
 import { HysteriaError } from "../errors/hysteria_error";
 import { RawNode } from "../sql/ast/query/node/raw/raw_node";
+import { quoteIdentifier } from "../sql/interpreter/interpreter_utils";
 import type { SqlDataSource } from "../sql/sql_data_source";
 import type { SqlDataSourceType } from "../sql/sql_data_source_types";
 
@@ -263,7 +264,9 @@ function customAdapter(
             `BETTER_AUTH_INVALID_INCREMENT_${field}`,
           );
         }
-        data[field] = new RawNode(`${field} + (${delta})`);
+        data[field] = new RawNode(
+          `${quoteIdentifier(dbType, field)} + (${delta})`,
+        );
       }
       const affected = await applyWhere(db.from(model), where).update(data);
       if (!affected) return null;

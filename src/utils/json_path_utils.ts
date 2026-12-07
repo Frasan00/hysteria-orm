@@ -33,11 +33,10 @@ export type JsonPaths<
 > = Depth["length"] extends 5
   ? never
   : T extends readonly (infer E)[]
-    ?
-        | `${number}`
-        | (NonNullable<E> extends object
-            ? `${number}.${JsonPaths<NonNullable<E>, [...Depth, 1]>}`
-            : never)
+    ? | `${number}`
+      | (NonNullable<E> extends object
+          ? `${number}.${JsonPaths<NonNullable<E>, [...Depth, 1]>}`
+          : never)
     : T extends object
       ? {
           [K in keyof T & string]:

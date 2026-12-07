@@ -11,10 +11,7 @@ import {
 import type { Simplify } from "../../../utils/types";
 
 type NullableAndUndefinable<T> =
-  | T
-  | (T | null)
-  | (T | undefined)
-  | (T | null | undefined);
+  T | (T | null) | (T | undefined) | (T | null | undefined);
 
 export type UpsertOptions<T extends Model> = {
   updateOnConflict?: boolean;
@@ -43,8 +40,7 @@ export type ExcludeRelations<T> = {
 
 export type OnlyRelations<T> = {
   [K in keyof T]: T[K] extends
-    | NullableAndUndefinable<Model>
-    | NullableAndUndefinable<Model[]>
+    NullableAndUndefinable<Model> | NullableAndUndefinable<Model[]>
     ? K
     : never;
 }[keyof T];
@@ -58,19 +54,16 @@ export type OnlyM2MRelations<T> = {
 }[keyof T];
 
 export type FindComparisonOperator =
-  | "$eq"
-  | "$ne"
-  | "$gt"
-  | "$gte"
-  | "$lt"
-  | "$lte";
+  "$eq" | "$ne" | "$gt" | "$gte" | "$lt" | "$lte";
 
 export type BaseWhereType<T> = {
-  [K in keyof T as K extends "__tableName"
-    ? never
-    : T[K] extends Function
+  [
+    K in keyof T as K extends "__tableName"
       ? never
-      : K]?:
+      : T[K] extends Function
+        ? never
+        : K
+  ]?:
     | T[K]
     | { op: "$between"; value: [T[K], T[K]] }
     | { op: "$not between"; value: [T[K], T[K]] }
@@ -101,8 +94,7 @@ export type RawModelKey<T extends Model> = {
   [K in keyof T]: K extends "__tableName"
     ? never
     : T[K] extends
-          | NullableAndUndefinable<Model>
-          | NullableAndUndefinable<Model[]>
+          NullableAndUndefinable<Model> | NullableAndUndefinable<Model[]>
       ? never
       : K extends "*"
         ? never
@@ -141,8 +133,7 @@ export type ReturningKey<T extends Model> = RawModelKey<T> | "*";
  * Used as a generic bound on insert/upsert/write methods.
  */
 export type ReturningColumns<T extends Model> =
-  | readonly ReturningKey<T>[]
-  | undefined;
+  readonly ReturningKey<T>[] | undefined;
 
 /**
  * Database types that support `RETURNING` on bulk UPDATE/DELETE operations.
@@ -151,10 +142,7 @@ export type ReturningColumns<T extends Model> =
  * Note: INSERT and UPSERT operations support `returning` on all databases.
  */
 export type ReturningSupported =
-  | "postgres"
-  | "cockroachdb"
-  | "sqlite"
-  | "mssql";
+  "postgres" | "cockroachdb" | "sqlite" | "mssql";
 
 /**
  * Constrains the returning parameter for bulk UPDATE/DELETE operations based on database support.
@@ -222,9 +210,7 @@ export type MutationReturningResult<
  * Strips any table prefix before indexing into the model type.
  */
 export type WhereColumnValue<T extends Model, K extends ModelKey<T>> =
-  | T[StripTablePrefix<K & string> & keyof T]
-  | null
-  | SqlFuncNode;
+  T[StripTablePrefix<K & string> & keyof T] | null | SqlFuncNode;
 
 /**
  * Resolves the value type for a column in where clauses.
@@ -244,8 +230,7 @@ export type OrderByChoices = "asc" | "desc";
  * @description Either a bare direction, or a direction with an explicit null placement.
  */
 export type OrderByClause =
-  | OrderByChoices
-  | { direction: OrderByChoices; nulls?: "first" | "last" };
+  OrderByChoices | { direction: OrderByChoices; nulls?: "first" | "last" };
 
 export type OrderByType<T extends Model> = {
   [K in keyof T as K extends "__tableName" ? never : K]?: OrderByClause;

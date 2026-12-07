@@ -759,12 +759,10 @@ export interface ColNamespace {
 // ---------------------------------------------------------------------------
 
 export type IndexDefinition<K extends string = string> =
-  | K[]
-  | { columns: K[]; name?: string };
+  K[] | { columns: K[]; name?: string };
 
 export type UniqueDefinition<K extends string = string> =
-  | K[]
-  | { columns: K[]; name?: string };
+  K[] | { columns: K[]; name?: string };
 
 export type CheckDefinition = string | { expression: string; name?: string };
 
@@ -983,10 +981,7 @@ export type ModelColumns<
  */
 export interface SchemaRelDef<
   _Kind extends "hasOne" | "hasMany" | "belongsTo" | "manyToMany" =
-    | "hasOne"
-    | "hasMany"
-    | "belongsTo"
-    | "manyToMany",
+    "hasOne" | "hasMany" | "belongsTo" | "manyToMany",
   _Target extends AnyModelConstructor = AnyModelConstructor,
 > {
   readonly _kind: _Kind;

@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file starting from 12.0.0. Version 11.x and earlier history is not tracked here.
 
+## [12.5.1] - 2026-12-07
+
+### Security
+
+- **Dependency security refresh.** Published advisories are cleared for `better-auth` (peer minimum `^1.7.7`, covers the OAuth state reuse that could sign in as another user), `mysql2` (peer minimum `^3.23.1`), `zod` (peer minimum `^4.6.6`), `esbuild` (peer minimum `^0.28.1`), and `typeorm` (`^0.3.31`). `@faker-js/faker` is removed: v10 is ESM-only and broke the CommonJS Jest suites, so the test factories use a local helper. Transitive advisories that had a fix inside the majors already in the tree are refreshed through `resolutions`. What is left affects only development tooling pulled in by `adminjs`, `jest`, and `sqlite3`, where the fix needs a major that the upstream package has not taken yet.
+- **MySQL `caching_sha2_password` needs an explicit opt-in.** `mysql2` no longer retrieves the server's RSA public key over a plaintext connection by default, so MySQL 8+/9 servers using `caching_sha2_password` reject the connection unless you pass `driverOptions: { allowPublicKeyRetrieval: true }`, connect over TLS, or provide `serverPublicKey`. `DB_DRIVER_OPTIONS` (a JSON object) now feeds the same options for data sources configured from the environment.
+
+### Bug fixes
+
+- **Quoted columns in raw increments.** `betterAuthAdapter`'s `incrementOne` now quotes the field per dialect. A camelCase column such as the organization plugin's team `memberCount` no longer folds to lowercase on PostgreSQL, CockroachDB, and MSSQL.
+
+### Development
+
+- Docker test images track current majors: Node 26, MySQL 9.7, MariaDB 13.1, PostgreSQL 19, MongoDB 9, Redis 8.12, CockroachDB 26.4, and SQL Server 2025. Node images no longer bundle yarn, so the Dockerfile installs yarn 1.22.1, and the test harness enables `allowPublicKeyRetrieval` for the local MySQL container.
+- The test runner runs independent databases for a test file in parallel waves, keeping MySQL/MariaDB and PostgreSQL/CockroachDB in separate waves.
+
 ## [12.5.0] - 2026-10-29
 
 ### Features

@@ -140,8 +140,7 @@ export class MongoDataSource extends DataSource {
   from(collectionName: string): MongoQueryBuilder<Collection>;
   from<T extends Collection>(
     collectionOrName:
-      | ((new (...args: any[]) => T) & Record<string, any>)
-      | string,
+      ((new (...args: any[]) => T) & Record<string, any>) | string,
     options?: { session?: InstanceType<MongoClientImport["ClientSession"]> },
   ): CollectionManager<T> | MongoQueryBuilder<Collection> {
     if (!this.isConnected && !this.lazyLoad) {

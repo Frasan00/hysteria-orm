@@ -3,10 +3,7 @@ import type { WhereNode } from "./where";
 import type { WhereSubqueryNode } from "./where_subquery";
 
 export type WhereNodeType =
-  | "where"
-  | "raw_where"
-  | "where_group"
-  | "where_subquery";
+  "where" | "raw_where" | "where_group" | "where_subquery";
 
 export class WhereGroupNode extends QueryNode {
   nodes: (WhereNode | WhereGroupNode | WhereSubqueryNode)[];

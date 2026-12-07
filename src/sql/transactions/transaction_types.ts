@@ -1,10 +1,7 @@
 import type { Transaction } from "./transaction";
 
 export type TransactionIsolationLevel =
-  | "READ UNCOMMITTED"
-  | "READ COMMITTED"
-  | "REPEATABLE READ"
-  | "SERIALIZABLE";
+  "READ UNCOMMITTED" | "READ COMMITTED" | "REPEATABLE READ" | "SERIALIZABLE";
 
 export type StartTransactionOptions = {
   isolationLevel?: TransactionIsolationLevel;
@@ -21,8 +18,7 @@ export type TransactionExecutionOptions = {
 };
 
 export type TransactionOptionsOrCallback =
-  | StartTransactionOptions
-  | ((trx: Transaction) => Promise<unknown>);
+  StartTransactionOptions | ((trx: Transaction) => Promise<unknown>);
 
 export type StartTransactionReturnType<T extends TransactionOptionsOrCallback> =
   T extends StartTransactionOptions

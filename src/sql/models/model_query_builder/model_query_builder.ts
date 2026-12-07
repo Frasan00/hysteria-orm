@@ -328,18 +328,14 @@ export class ModelQueryBuilder<
       | null
       | undefined,
     onrejected?:
-      | ((reason: any) => TResult2 | PromiseLike<TResult2>)
-      | null
-      | undefined,
+      ((reason: any) => TResult2 | PromiseLike<TResult2>) | null | undefined,
   ): Promise<TResult1 | TResult2> {
     return this.many().then(onfulfilled, onrejected);
   }
 
   catch<TResult = never>(
     onrejected?:
-      | ((reason: any) => TResult | PromiseLike<TResult>)
-      | null
-      | undefined,
+      ((reason: any) => TResult | PromiseLike<TResult>) | null | undefined,
   ): Promise<SelectedModel<T, S, R>[] | TResult> {
     return this.many().catch(onrejected);
   }
@@ -717,9 +713,7 @@ export class ModelQueryBuilder<
     }
 
     const primaryKeyValue = modelData[primaryKey as keyof typeof modelData] as
-      | string
-      | number
-      | undefined;
+      string | number | undefined;
     const searchCriteria = primaryKeyValue
       ? ({ [primaryKey]: primaryKeyValue } as unknown as Partial<
           ModelWithoutRelations<T>
@@ -1091,10 +1085,7 @@ export class ModelQueryBuilder<
   // @ts-expect-error - intentionally returns different type for type-safety
   override select<
     const Columns extends readonly (
-      | ModelKey<T>
-      | `${string}.*`
-      | "*"
-      | readonly [ModelKey<T>, string]
+      ModelKey<T> | `${string}.*` | "*" | readonly [ModelKey<T>, string]
     )[],
   >(
     ...columns: Columns
@@ -1399,9 +1390,9 @@ export class ModelQueryBuilder<
   // @ts-expect-error - intentionally returns different type for type-safety
   override selectJson<
     K extends ModelKey<T> | (string & {}),
-    P extends [K] extends [ModelKey<T>]
+    P extends ([K] extends [ModelKey<T>]
       ? TypedJsonPathInput<ResolveColumnType<T, K & string>>
-      : JsonPathInput,
+      : JsonPathInput),
     Alias extends string = string,
   >(
     column: K,

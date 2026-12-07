@@ -5,6 +5,7 @@ export type Env = {
   DB_USER?: string;
   DB_PASSWORD?: string;
   DB_DATABASE?: string;
+  DB_DRIVER_OPTIONS?: Record<string, unknown>;
   DB_LOGS?: boolean;
   MIGRATION_PATH: string;
   REDIS_HOST?: string;

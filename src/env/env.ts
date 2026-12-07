@@ -3,6 +3,19 @@ import type { Env } from "./env_types";
 
 const platform = loadPlatform();
 
+const parseDriverOptions = (
+  raw?: string | null,
+): Record<string, unknown> | undefined => {
+  if (!raw) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+};
+
 const envBase: Env = {
   DB_TYPE: platform.readEnv("DB_TYPE"),
   DB_HOST: platform.readEnv("DB_HOST"),
@@ -10,6 +23,7 @@ const envBase: Env = {
   DB_USER: platform.readEnv("DB_USER"),
   DB_PASSWORD: platform.readEnv("DB_PASSWORD"),
   DB_DATABASE: platform.readEnv("DB_DATABASE"),
+  DB_DRIVER_OPTIONS: parseDriverOptions(platform.readEnv("DB_DRIVER_OPTIONS")),
   DB_LOGS: platform.readEnv("DB_LOGS") === "true",
   MIGRATION_PATH: platform.readEnv("MIGRATION_PATH") || "database/migrations",
 
@@ -62,6 +76,9 @@ const fillEnvWithDatabaseEnvs = (): Env => {
           break;
         case "DB_DATABASE":
           envBase.DB_DATABASE ||= trimmedValue;
+          break;
+        case "DB_DRIVER_OPTIONS":
+          envBase.DB_DRIVER_OPTIONS ||= parseDriverOptions(trimmedValue);
           break;
         case "MIGRATION_PATH":
           envBase.MIGRATION_PATH ||= trimmedValue || "database/migrations";

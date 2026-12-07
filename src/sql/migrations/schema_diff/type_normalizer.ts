@@ -1,10 +1,5 @@
 export type SupportedSqlDialect =
-  | "postgres"
-  | "cockroachdb"
-  | "mysql"
-  | "mariadb"
-  | "sqlite"
-  | "mssql";
+  "postgres" | "cockroachdb" | "mysql" | "mariadb" | "sqlite" | "mssql";
 
 function compactWhitespace(value: string): string {
   return value.replace(/\s+/g, " ").trim();

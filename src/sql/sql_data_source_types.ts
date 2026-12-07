@@ -240,8 +240,7 @@ type SqlDataSourceInputBase<
  * @description Maps a SqlDataSourceType to its corresponding input interface
  */
 type MapSqlDataSourceTypeToInput<D extends SqlDataSourceType> = D extends
-  | "mysql"
-  | "mariadb"
+  "mysql" | "mariadb"
   ? MysqlSqlDataSourceInput
   : D extends "postgres" | "cockroachdb"
     ? PostgresSqlDataSourceInput

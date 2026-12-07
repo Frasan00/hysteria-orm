@@ -1,4 +1,4 @@
-import { faker } from "@faker-js/faker";
+import { faker } from "./fake";
 import { ModelQueryResult } from "../../../../src/sql/models/model_types";
 import { SqlDataSource } from "../../../../src/sql/sql_data_source";
 import { UserWithBigint } from "../bigint/user_bigint";

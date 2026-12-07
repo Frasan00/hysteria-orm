@@ -1,45 +1,45 @@
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:9.7
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: test
     command: --binlog-format=ROW
-    # Min supported DB version for v12: MySQL 8.0.13+.
+    # Tests run on the latest major; min supported is MySQL 8.0.13+.
     # No host port mapping — internal-only network.
 
   postgres:
-    image: postgres:16.8
+    image: postgres:19.0
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
       POSTGRES_DB: test
-    # Min supported DB version for v12: PostgreSQL 13+.
+    # Tests run on the latest major; min supported is PostgreSQL 13+.
     # No host port mapping.
 
   mariadb:
-    image: mariadb:10.5
+    image: mariadb:13.1
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: test
-    # Min supported DB version for v12: MariaDB 10.5+.
+    # Tests run on the latest major; min supported is MariaDB 10.5+.
     # No host port mapping.
 
   redis:
-    image: redis:6
+    image: redis:8.12.1
     environment:
       - REDIS_PASSWORD=root
     # No host port mapping.
 
   mongo:
-    image: mongo:4.4
+    image: mongo:9.0
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: root
     # No host port mapping.
 
   cockroachdb:
-    image: "cockroachdb/cockroach:v25.1.1"
+    image: "cockroachdb/cockroach:v26.4.2"
     command: start-single-node --insecure
     environment:
       COCKROACH_USER: root
@@ -54,7 +54,7 @@ services:
     # No host port mapping.
 
   cockroach-init:
-    image: "cockroachdb/cockroach:v25.1.1"
+    image: "cockroachdb/cockroach:v26.4.2"
     depends_on:
       cockroachdb:
         condition: service_healthy
@@ -64,11 +64,11 @@ services:
     command: /init_cockroachdb.sh
 
   mssql:
-    image: mcr.microsoft.com/azure-sql-edge:latest
+    image: mcr.microsoft.com/mssql/server:2025-latest
     environment:
       ACCEPT_EULA: Y
       SA_PASSWORD: Password123!
-    # Min supported DB version for v12: SQL Server 2019+ (azure-sql-edge is 2019-based).
+    # Tests run on SQL Server 2025 (x86_64 only); azure-sql-edge is EOL.
     # No host port mapping.
 
   node:

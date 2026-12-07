@@ -174,8 +174,7 @@ export class QueryBuilder<
   // @ts-expect-error - intentionally returns different type for type-safety
   select<ValueType = any, Alias extends string = string>(
     cbOrQueryBuilder:
-      | ((subQuery: QueryBuilder<T>) => void | SubQueryable)
-      | QueryBuilder<any>,
+      ((subQuery: QueryBuilder<T>) => void | SubQueryable) | QueryBuilder<any>,
     alias: Alias,
   ): QueryBuilder<T, ComposeRawSelect<S, { [K in Alias]: ValueType }>, D>;
   // @ts-expect-error - intentionally returns different type for type-safety
@@ -453,22 +452,16 @@ export class QueryBuilder<
 
   then<TResult1 = S[], TResult2 = never>(
     onfulfilled?:
-      | ((value: S[]) => TResult1 | PromiseLike<TResult1>)
-      | null
-      | undefined,
+      ((value: S[]) => TResult1 | PromiseLike<TResult1>) | null | undefined,
     onrejected?:
-      | ((reason: any) => TResult2 | PromiseLike<TResult2>)
-      | null
-      | undefined,
+      ((reason: any) => TResult2 | PromiseLike<TResult2>) | null | undefined,
   ): Promise<TResult1 | TResult2> {
     return this.many().then(onfulfilled, onrejected);
   }
 
   catch<TResult = never>(
     onrejected?:
-      | ((reason: any) => TResult | PromiseLike<TResult>)
-      | null
-      | undefined,
+      ((reason: any) => TResult | PromiseLike<TResult>) | null | undefined,
   ): Promise<S[] | TResult> {
     return this.many().catch(onrejected);
   }
@@ -696,8 +689,7 @@ export class QueryBuilder<
             value:
               rowKeys.length === 1
                 ? (lastItem[rowKeys[0] as keyof typeof lastItem] as
-                    | string
-                    | number)
+                    string | number)
                 : rowKeys.map(
                     (d) =>
                       lastItem[d as keyof typeof lastItem] as string | number,
@@ -1884,14 +1876,12 @@ export class QueryBuilder<
    */
   insertFrom(
     source:
-      | QueryBuilder<any>
-      | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
+      QueryBuilder<any> | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
   ): InsertWriteOperation<T[]>;
   insertFrom<C extends string>(
     targetColumns: C[],
     source:
-      | QueryBuilder<any>
-      | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
+      QueryBuilder<any> | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
   ): InsertWriteOperation<T[]>;
   insertFrom<C extends string>(
     targetColumnsOrSource:
@@ -1899,8 +1889,7 @@ export class QueryBuilder<
       | QueryBuilder<any>
       | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
     maybeSource?:
-      | QueryBuilder<any>
-      | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
+      QueryBuilder<any> | ((qb: QueryBuilder<any>) => QueryBuilder<any> | void),
   ): InsertWriteOperation<T[]> {
     this.assertWriteClausesSupported("QueryBuilder::insertFrom");
 
@@ -2091,8 +2080,7 @@ export class QueryBuilder<
   ): this;
   updateFrom(
     tableOrCb:
-      | TableFormat<string>
-      | ((qb: QueryBuilder<T>) => void | SubQueryable),
+      TableFormat<string> | ((qb: QueryBuilder<T>) => void | SubQueryable),
     maybeAlias?: string,
   ): this {
     if (
@@ -2129,8 +2117,7 @@ export class QueryBuilder<
   ): this;
   deleteUsing(
     tableOrCb:
-      | TableFormat<string>
-      | ((qb: QueryBuilder<T>) => void | SubQueryable),
+      TableFormat<string> | ((qb: QueryBuilder<T>) => void | SubQueryable),
     maybeAlias?: string,
   ): this {
     if (this.dbType !== "postgres" && this.dbType !== "cockroachdb") {
@@ -2155,8 +2142,7 @@ export class QueryBuilder<
   private buildFromSource(
     method: string,
     tableOrCb:
-      | TableFormat<string>
-      | ((qb: QueryBuilder<T>) => void | SubQueryable),
+      TableFormat<string> | ((qb: QueryBuilder<T>) => void | SubQueryable),
     alias?: string,
   ): FromNode {
     if (typeof tableOrCb !== "function") {

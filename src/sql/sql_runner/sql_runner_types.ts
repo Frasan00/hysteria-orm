@@ -15,8 +15,7 @@ export type Returning = "rows" | "affectedRows" | "raw";
  * @description Maps a SqlDataSourceType to the raw driver response type
  */
 export type RawQueryResponseType<D extends SqlDataSourceType> = D extends
-  | "mysql"
-  | "mariadb"
+  "mysql" | "mariadb"
   ? MysqlResult
   : D extends "postgres" | "cockroachdb"
     ? PgResult

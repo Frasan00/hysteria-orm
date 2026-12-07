@@ -397,6 +397,7 @@ export class SqlDataSource<
       username: inputAny?.username ?? this.username,
       password: inputAny?.password ?? this.password,
       database: inputAny?.database ?? this.database,
+      driverOptions: inputAny?.driverOptions ?? env.DB_DRIVER_OPTIONS,
       logs: inputAny?.logs ?? this.logs,
     } as unknown as SqlDataSourceInput<D, T, C, E>;
 

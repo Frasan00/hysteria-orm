@@ -99,8 +99,4 @@ export type DriverSpecificOptions<T extends DataSourceType> = T extends "mongo"
           : never;
 
 export type DriverImport =
-  | Mysql2Import
-  | PgImport
-  | Sqlite3Import
-  | MongoClientImport
-  | MssqlImport;
+  Mysql2Import | PgImport | Sqlite3Import | MongoClientImport | MssqlImport;

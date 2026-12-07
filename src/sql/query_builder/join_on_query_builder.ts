@@ -47,8 +47,7 @@ export class JoinOnQueryBuilder {
   where(column: SelectableColumn<string>, value: BaseValues): this;
   where(
     columnOrCb:
-      | SelectableColumn<string>
-      | ((queryBuilder: JoinOnQueryBuilder) => void),
+      SelectableColumn<string> | ((queryBuilder: JoinOnQueryBuilder) => void),
     operatorOrValue?: BinaryOperatorType | BaseValues,
     value?: BaseValues,
   ): this {
@@ -75,8 +74,7 @@ export class JoinOnQueryBuilder {
   andWhere(cb: (queryBuilder: JoinOnQueryBuilder) => void): this;
   andWhere(
     columnOrCb:
-      | SelectableColumn<string>
-      | ((queryBuilder: JoinOnQueryBuilder) => void),
+      SelectableColumn<string> | ((queryBuilder: JoinOnQueryBuilder) => void),
     operatorOrValue?: BinaryOperatorType | BaseValues,
     value?: BaseValues,
   ): this {
@@ -113,8 +111,7 @@ export class JoinOnQueryBuilder {
   orWhere(cb: (queryBuilder: JoinOnQueryBuilder) => void): this;
   orWhere(
     columnOrCb:
-      | SelectableColumn<string>
-      | ((queryBuilder: JoinOnQueryBuilder) => void),
+      SelectableColumn<string> | ((queryBuilder: JoinOnQueryBuilder) => void),
     operatorOrValue?: BinaryOperatorType | BaseValues,
     value?: BaseValues,
   ): this {

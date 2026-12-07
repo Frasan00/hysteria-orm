@@ -508,12 +508,7 @@ export class AlterTableBuilder extends BaseBuilder {
     charset?: CommonMysqlCharsets | string;
     collate?: CommonMysqlCollations | string;
     rowFormat?:
-      | "DEFAULT"
-      | "DYNAMIC"
-      | "COMPRESSED"
-      | "REDUNDANT"
-      | "COMPACT"
-      | "FIXED";
+      "DEFAULT" | "DYNAMIC" | "COMPRESSED" | "REDUNDANT" | "COMPACT" | "FIXED";
     autoIncrement?: number;
     dataDirectory?: string;
     indexDirectory?: string;
@@ -543,11 +538,7 @@ export class AlterTableBuilder extends BaseBuilder {
     onFilegroup?: string;
     textImageOn?: string;
     dataCompression?:
-      | "NONE"
-      | "ROW"
-      | "PAGE"
-      | "COLUMNSTORE"
-      | "COLUMNSTORE_ARCHIVE";
+      "NONE" | "ROW" | "PAGE" | "COLUMNSTORE" | "COLUMNSTORE_ARCHIVE";
   }): this;
   setTableOptions(
     options: { ifNotExists?: boolean } & DatabaseTableOptions,

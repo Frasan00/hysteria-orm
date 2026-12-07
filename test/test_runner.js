@@ -370,6 +370,9 @@ const runSqlTest = async (file, environment, testNames = [], logs = false) => {
         DB_USER: environment.user,
         DB_PASSWORD: environment.password,
         DB_DATABASE: environment.database,
+        ...(environment.type === "mysql"
+          ? { DB_DRIVER_OPTIONS: '{"allowPublicKeyRetrieval":true}' }
+          : {}),
         COLUMNS: "100",
       },
     });
@@ -464,19 +467,49 @@ const runTests = async (options) => {
   }
 
   if (sqlTestsToRun.length > 0) {
+    // Databases that cannot run at the same time. Everything else is independent:
+    // each run is its own Jest process against its own server.
+    const DATABASE_CONFLICTS = [
+      ["mysql", "mariadb"],
+      ["postgres", "cockroachdb"],
+    ];
+    const conflicts = (a, b) =>
+      DATABASE_CONFLICTS.some(
+        ([x, y]) =>
+          (a.type === x && b.type === y) || (a.type === y && b.type === x),
+      );
+    const databaseWaves = [];
+    for (const environment of environmentsToRun) {
+      const wave = databaseWaves.find((group) =>
+        group.every((member) => !conflicts(member, environment)),
+      );
+      if (wave) {
+        wave.push(environment);
+      } else {
+        databaseWaves.push([environment]);
+      }
+    }
+
     for (const file of sqlTestsToRun) {
       console.log(`\n${"=".repeat(80)}`);
       console.log(`📋 Test File: ${file}`);
       console.log(`${"=".repeat(80)}\n`);
 
       console.log(
-        `🔄 Running sequentially across ${environmentsToRun.length} database(s)...\n`,
+        `🔄 Running across ${environmentsToRun.length} database(s) in ${databaseWaves.length} wave(s)...\n`,
       );
-      for (const environment of environmentsToRun) {
-        try {
-          await runSqlTest(file, environment, testCases, logs);
-        } catch (error) {
-          console.error(error.message);
+      for (const wave of databaseWaves) {
+        console.log(
+          `  ⚡ Wave: ${wave.map((env) => env.type.toUpperCase()).join(", ")}`,
+        );
+        const results = await Promise.allSettled(
+          wave.map((environment) =>
+            runSqlTest(file, environment, testCases, logs),
+          ),
+        );
+        const failed = results.find((result) => result.status === "rejected");
+        if (failed) {
+          console.error(failed.reason.message);
           process.exit(1);
         }
       }

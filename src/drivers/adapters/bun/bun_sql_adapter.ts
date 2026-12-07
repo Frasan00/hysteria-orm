@@ -203,8 +203,7 @@ export class BunSqlDriverAdapter implements DriverAdapter<BunServerDialect> {
     let result: Record<string, unknown>[] | BunDmlResult;
     try {
       result = (await driver.unsafe(query, params)) as
-        | Record<string, unknown>[]
-        | BunDmlResult;
+        Record<string, unknown>[] | BunDmlResult;
     } catch (error) {
       throw normalizeBunSqlError(error);
     }
@@ -295,8 +294,7 @@ export class BunSqlDriverAdapter implements DriverAdapter<BunServerDialect> {
     let result: Record<string, unknown>[] | BunDmlResult;
     try {
       result = (await driver.unsafe(query, params)) as
-        | Record<string, unknown>[]
-        | BunDmlResult;
+        Record<string, unknown>[] | BunDmlResult;
     } catch (error) {
       throw normalizeBunSqlError(error);
     }

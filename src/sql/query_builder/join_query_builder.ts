@@ -297,9 +297,7 @@ export abstract class JoinQueryBuilder<
   innerJoin<R extends AnyModelConstructor>(
     relationTable: string | R | JoinSubqueryCallback<T>,
     referencingColumnOrPrimaryColumn?:
-      | JoinableColumn
-      | ModelKey<InstanceType<R>>
-      | ModelKey<T>,
+      JoinableColumn | ModelKey<InstanceType<R>> | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operatorOrCallback?: BinaryOperatorType | JoinOnCallback,
     callback?: JoinOnCallback | BinaryOperatorType,
@@ -422,9 +420,7 @@ export abstract class JoinQueryBuilder<
   join<R extends AnyModelConstructor>(
     relationTable: string | R | JoinSubqueryCallback<T>,
     referencingColumnOrPrimaryColumn?:
-      | JoinableColumn
-      | ModelKey<InstanceType<R>>
-      | ModelKey<T>,
+      JoinableColumn | ModelKey<InstanceType<R>> | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operatorOrCallback?: BinaryOperatorType | JoinOnCallback,
     callback?: JoinOnCallback | BinaryOperatorType,
@@ -480,8 +476,8 @@ export abstract class JoinQueryBuilder<
 
     // Build additional conditions if callback is provided
     let additionalConditions:
-      | (WhereNode | WhereGroupNode | WhereSubqueryNode)[]
-      | undefined = undefined;
+      (WhereNode | WhereGroupNode | WhereSubqueryNode)[] | undefined =
+      undefined;
 
     if (cb) {
       const joinOnQb = new JoinOnQueryBuilder(this.model, this.sqlDataSource);
@@ -575,9 +571,7 @@ export abstract class JoinQueryBuilder<
   leftJoin<R extends AnyModelConstructor>(
     relationTable: string | R | JoinSubqueryCallback<T>,
     referencingColumnOrPrimaryColumn?:
-      | JoinableColumn
-      | ModelKey<InstanceType<R>>
-      | ModelKey<T>,
+      JoinableColumn | ModelKey<InstanceType<R>> | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operatorOrCallback?: BinaryOperatorType | JoinOnCallback,
     callback?: JoinOnCallback | BinaryOperatorType,
@@ -632,8 +626,8 @@ export abstract class JoinQueryBuilder<
 
     // Build additional conditions if callback is provided
     let additionalConditions:
-      | (WhereNode | WhereGroupNode | WhereSubqueryNode)[]
-      | undefined = undefined;
+      (WhereNode | WhereGroupNode | WhereSubqueryNode)[] | undefined =
+      undefined;
 
     if (cb) {
       const joinOnQb = new JoinOnQueryBuilder(this.model, this.sqlDataSource);
@@ -689,9 +683,7 @@ export abstract class JoinQueryBuilder<
   rightJoin<R extends AnyModelConstructor>(
     relationTable: string | R,
     referencingColumnOrPrimaryColumn:
-      | ModelKey<InstanceType<R>>
-      | JoinableColumn
-      | ModelKey<T>,
+      ModelKey<InstanceType<R>> | JoinableColumn | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operator?: BinaryOperatorType,
   ): this;
@@ -711,9 +703,7 @@ export abstract class JoinQueryBuilder<
   rightJoin<R extends AnyModelConstructor>(
     relationTable: string | R | JoinSubqueryCallback<T>,
     referencingColumnOrPrimaryColumn?:
-      | ModelKey<InstanceType<R>>
-      | JoinableColumn
-      | ModelKey<T>,
+      ModelKey<InstanceType<R>> | JoinableColumn | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operatorOrCallback?: BinaryOperatorType | JoinOnCallback,
     callback?: JoinOnCallback | BinaryOperatorType,
@@ -768,8 +758,8 @@ export abstract class JoinQueryBuilder<
 
     // Build additional conditions if callback is provided
     let additionalConditions:
-      | (WhereNode | WhereGroupNode | WhereSubqueryNode)[]
-      | undefined = undefined;
+      (WhereNode | WhereGroupNode | WhereSubqueryNode)[] | undefined =
+      undefined;
 
     if (cb) {
       const joinOnQb = new JoinOnQueryBuilder(this.model, this.sqlDataSource);
@@ -824,9 +814,7 @@ export abstract class JoinQueryBuilder<
   fullJoin<R extends AnyModelConstructor>(
     relationTable: string | R,
     referencingColumnOrPrimaryColumn:
-      | ModelKey<InstanceType<R>>
-      | JoinableColumn
-      | ModelKey<T>,
+      ModelKey<InstanceType<R>> | JoinableColumn | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operator?: BinaryOperatorType,
   ): this;
@@ -846,9 +834,7 @@ export abstract class JoinQueryBuilder<
   fullJoin<R extends AnyModelConstructor>(
     relationTable: string | R | JoinSubqueryCallback<T>,
     referencingColumnOrPrimaryColumn:
-      | ModelKey<InstanceType<R>>
-      | JoinableColumn
-      | ModelKey<T>,
+      ModelKey<InstanceType<R>> | JoinableColumn | ModelKey<T>,
     primaryColumn?: JoinableColumn | ModelKey<T>,
     operatorOrCallback?: BinaryOperatorType | JoinOnCallback,
     callback?: JoinOnCallback | BinaryOperatorType,
@@ -888,8 +874,8 @@ export abstract class JoinQueryBuilder<
 
     // Build additional conditions if callback is provided
     let additionalConditions:
-      | (WhereNode | WhereGroupNode | WhereSubqueryNode)[]
-      | undefined = undefined;
+      (WhereNode | WhereGroupNode | WhereSubqueryNode)[] | undefined =
+      undefined;
 
     if (cb) {
       const joinOnQb = new JoinOnQueryBuilder(this.model, this.sqlDataSource);

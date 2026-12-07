@@ -200,8 +200,7 @@ export class Sqlite3DriverAdapter implements DriverAdapter<"sqlite"> {
     const mode = sqliteOptions.mode || "fetch";
     const db =
       (sqliteOptions.customConnection as
-        | SqliteConnectionInstance
-        | undefined) ??
+        SqliteConnectionInstance | undefined) ??
       (options.connection as SqliteConnectionInstance | undefined) ??
       this.pool;
 

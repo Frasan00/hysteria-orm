@@ -308,8 +308,7 @@ export type ColumnType = {
 type ThroughModelCallback<T extends AnyModelConstructor> = () => T;
 type ThroughModelString = string;
 export type ThroughModel<T extends AnyModelConstructor> =
-  | ThroughModelCallback<T>
-  | ThroughModelString;
+  ThroughModelCallback<T> | ThroughModelString;
 
 type ExtractModelFromTM<TM extends ThroughModel<any>> =
   TM extends ThroughModelCallback<infer T> ? T : never;

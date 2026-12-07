@@ -3,10 +3,7 @@ export type CommonConstraintOptions = {
 };
 
 export type OnUpdateOrDelete =
-  | "cascade"
-  | "restrict"
-  | "set null"
-  | "no action";
+  "cascade" | "restrict" | "set null" | "no action";
 
 export type PrimaryKeyOptions = CommonConstraintOptions;
 
@@ -126,9 +123,7 @@ export type CommonMysqlUtf8mb4Collations =
  * @description Note: utf8 is deprecated, use utf8mb4 instead
  */
 export type CommonMysqlUtf8Collations =
-  | "utf8_unicode_ci"
-  | "utf8_general_ci"
-  | "utf8_bin";
+  "utf8_unicode_ci" | "utf8_general_ci" | "utf8_bin";
 
 /**
  * @description Common MySQL collations for latin1 charset
@@ -181,12 +176,7 @@ export type MysqlColumnOptions = {
  */
 export type MysqlAdvancedTableOptions = {
   rowFormat?:
-    | "DEFAULT"
-    | "DYNAMIC"
-    | "COMPRESSED"
-    | "REDUNDANT"
-    | "COMPACT"
-    | "FIXED";
+    "DEFAULT" | "DYNAMIC" | "COMPRESSED" | "REDUNDANT" | "COMPACT" | "FIXED";
   autoIncrement?: number;
   dataDirectory?: string;
   indexDirectory?: string;
@@ -226,11 +216,7 @@ export type MssqlTableOptions = {
   onFilegroup?: string;
   textImageOn?: string;
   dataCompression?:
-    | "NONE"
-    | "ROW"
-    | "PAGE"
-    | "COLUMNSTORE"
-    | "COLUMNSTORE_ARCHIVE";
+    "NONE" | "ROW" | "PAGE" | "COLUMNSTORE" | "COLUMNSTORE_ARCHIVE";
 };
 
 export type DateTimeOptions = {
